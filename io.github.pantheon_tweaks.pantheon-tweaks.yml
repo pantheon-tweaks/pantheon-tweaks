@@ -82,8 +82,8 @@ modules:
       - /share/icons
     sources:
       - type: archive
-        url: https://github.com/elementary/settings/archive/8.0.3.tar.gz
-        sha256: cc41024b918cfcd0bd89b3c72e079ff12804cebefbaf34d5adb84191531ee7d1
+        url: https://github.com/elementary/settings/archive/9.0.0.tar.gz
+        sha256: 87d03b95070d18fd9da04e5f60d84ed1c946a4439eaa78ce9ba51e8c4cedcbcb
         x-checker-data:
           type: json
           url: https://api.github.com/repos/elementary/settings/releases/latest
