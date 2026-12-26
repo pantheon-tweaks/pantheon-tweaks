@@ -104,7 +104,20 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             content = main_content
         };
 
+        var breakpoint = new Adw.Breakpoint (
+            new Adw.BreakpointCondition.length (Adw.BreakpointConditionLengthType.MAX_WIDTH, 800, Adw.LengthUnit.SP)
+        );
+        breakpoint.add_setter (split_view, "collapsed", true);
+        add_breakpoint (breakpoint);
+
+        sidebar_content.activated.connect (() => {
+            split_view.show_content = true;
+        });
+
         content = split_view;
+
+        width_request = 360;
+        height_request = 480;
     }
 
     public void load () {
