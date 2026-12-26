@@ -125,9 +125,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             center_widget = content_overlay
         };
 
-        reset_button = new Gtk.Button.with_label (_("Reset to Default")) {
-            sensitive = false
-        };
+        reset_button = new Gtk.Button.with_label (_("Reset to Default"));
 
         var bottom_bar = new Gtk.ActionBar ();
         bottom_bar.pack_end (reset_button);
@@ -142,7 +140,8 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
         reset_button.clicked.connect (on_click_reset);
 
-        view_stack.bind_property ("visible_child", reset_button, "sensitive", BindingFlags.DEFAULT,
+        view_stack.bind_property ("visible_child", reset_button, "sensitive",
+            BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE,
             (_, _visible_child, ref _sensitive) => {
                 _sensitive.set_boolean (((BasePane) _visible_child.get_object ()).is_load_success);
                 return true;
