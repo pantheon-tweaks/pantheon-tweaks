@@ -78,6 +78,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
         unowned string desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
         unsupported_banner = new Adw.Banner (
+            /// TRANSLATORS: The “%s” contains a desktop environment name where the app running, e.g. GNOME
             _("This application does not support changing preferences of %s").printf (desktop_environment)
         );
 
@@ -118,7 +119,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             bool ret = pane.load ();
             if (!ret) {
                 Dialog.show_error_dialog (
-                    _("Failed to Load %s Preference").printf (_(pane.title)),
+                    _("Failed to Load %s Preference").printf (pane.title),
                     _("Make sure your Pantheon desktop installation is up to date and not incomplete.")
                 );
 
