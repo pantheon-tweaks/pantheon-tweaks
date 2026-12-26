@@ -76,11 +76,15 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             show_title = false
         };
 
-        unowned string desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
-        unsupported_banner = new Adw.Banner (
+        string banner_title = _("This application does not support changing preferences of your desktop environment");
+
+        unowned string? desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
+        if (desktop_environment != null) {
             /// TRANSLATORS: The “%s” contains a desktop environment name where the app running, e.g. GNOME
-            _("This application does not support changing preferences of %s").printf (desktop_environment)
-        );
+            banner_title = _("This application does not support changing preferences of %s").printf (desktop_environment);
+        }
+
+        unsupported_banner = new Adw.Banner (banner_title);
 
         var content_box = new Gtk.CenterBox () {
             vexpand = true,
