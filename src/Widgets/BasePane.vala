@@ -13,8 +13,8 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
     public string title { get; construct set; }
     public Icon icon { get; construct set; }
     public string description { get; construct set; }
+    public bool is_load_success { get; set; }
 
-    public bool is_load_success { get; protected set; }
     protected Granite.Box content_area;
 
     protected BasePane () {

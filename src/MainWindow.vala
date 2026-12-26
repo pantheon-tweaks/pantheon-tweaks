@@ -159,8 +159,6 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
                     _("Failed to Load %s Preference").printf (_(pane.title)),
                     _("Make sure your Pantheon desktop installation is up to date and not incomplete.")
                 );
-
-                return;
             }
         }
     }
