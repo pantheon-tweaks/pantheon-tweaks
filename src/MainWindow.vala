@@ -5,49 +5,10 @@
  */
 
 public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
-    private Adw.Banner unsupported_banner;
+    private List<BasePane> panes;
 
-    private struct PaneInfo {
-        public BasePane child;
-        public string name;
-        public string title;
-        public string icon_name;
-        public string? section_title;
-    }
-    private static PaneInfo[] panes = {
-        PaneInfo () {
-            child         = new Panes.AppearancePane (),
-            name          = "appearance",
-            title         = N_("Appearance"),
-            icon_name     = "preferences-desktop",
-            section_title = N_("General"),
-        },
-        PaneInfo () {
-            child         = new Panes.FontsPane (),
-            name          = "fonts",
-            title         = N_("Fonts"),
-            icon_name     = "preferences-desktop-font",
-        },
-        PaneInfo () {
-            child         = new Panes.MiscPane (),
-            name          = "misc",
-            title         = N_("Miscellaneous"),
-            icon_name     = "application-x-addon",
-        },
-        PaneInfo () {
-            child         = new Panes.FilesPane (),
-            name          = "files",
-            title         = N_("Files"),
-            icon_name     = "system-file-manager",
-            section_title = N_("Applications"),
-        },
-        PaneInfo () {
-            child         = new Panes.TerminalPane (),
-            name          = "terminal",
-            title         = N_("Terminal"),
-            icon_name     = "utilities-terminal",
-        },
-    };
+    private Adw.ViewStack view_stack;
+    private Adw.Banner unsupported_banner;
 
     public MainWindow (Adw.Application app) {
         Object (
@@ -55,10 +16,24 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
         );
     }
 
+    ~MainWindow () {
+        for (unowned List<BasePane> pane = panes; pane != null; pane = panes.first ()) {
+            view_stack.remove (pane.data);
+            panes.delete_link (pane);
+        }
+    }
+
     construct {
         title = _("Pantheon Tweaks");
 
-        var view_stack = new Adw.ViewStack ();
+        panes = new List<BasePane> ();
+        panes.append (new Panes.AppearancePane ());
+        panes.append (new Panes.FontsPane ());
+        panes.append (new Panes.MiscPane ());
+        panes.append (new Panes.FilesPane ());
+        panes.append (new Panes.TerminalPane ());
+
+        view_stack = new Adw.ViewStack ();
 
         /*************************************************/
         /* Sidebar                                       */
@@ -72,19 +47,19 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             stack = view_stack
         };
 
-        foreach (unowned var pane in panes) {
+        panes.foreach ((pane) => {
             var page = view_stack.add_titled_with_icon (
-                pane.child,
+                pane,
                 pane.name,
-                _(pane.title),
+                pane.title,
                 pane.icon_name
             );
 
             if (pane.section_title != null) {
                 page.starts_section = true;
-                page.section_title = _(pane.section_title);
+                page.section_title = pane.section_title;
             }
-        }
+        });
 
         var sidebar_view = new Adw.ToolbarView () {
             content = sidebar_content
@@ -103,7 +78,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
         unowned string desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
         unsupported_banner = new Adw.Banner (
-            _("This application does not support your desktop environment “%s”").printf (desktop_environment)
+            _("This application does not support changing preferences of %s").printf (desktop_environment)
         );
 
         var content_box = new Gtk.CenterBox () {
@@ -139,14 +114,17 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             return;
         }
 
-        foreach (unowned var pane in panes) {
-            bool ret = pane.child.load ();
+        panes.foreach ((pane) => {
+            bool ret = pane.load ();
             if (!ret) {
                 Dialog.show_error_dialog (
                     _("Failed to Load %s Preference").printf (_(pane.title)),
                     _("Make sure your Pantheon desktop installation is up to date and not incomplete.")
                 );
+
+                // continue to the next pane
+                return;
             }
-        }
+        });
     }
 }

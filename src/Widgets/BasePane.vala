@@ -8,9 +8,10 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
     public abstract bool load ();
     protected abstract void do_reset ();
 
-    public Icon icon { get; construct set; }
+    public string icon_name { get; construct set; }
     public string title { get; construct set; }
     public string description { get; construct set; }
+    public string? section_title { get; construct set; default = null; }
     public bool is_load_success { get; protected set; }
 
     protected Granite.Box content_area;
@@ -21,7 +22,7 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
     }
 
     construct {
-        var header_icon = new Gtk.Image.from_gicon (icon) {
+        var header_icon = new Gtk.Image.from_icon_name (icon_name) {
             icon_size = Gtk.IconSize.LARGE
         };
 
@@ -78,7 +79,7 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
 
         reset.clicked.connect (on_click_reset);
 
-        bind_property ("icon", header_icon, "gicon", BindingFlags.DEFAULT);
+        bind_property ("icon_name", header_icon, "icon_name", BindingFlags.DEFAULT);
         bind_property ("title", title_label, "label", BindingFlags.DEFAULT);
         bind_property ("description", title_label, "secondary_text", BindingFlags.DEFAULT);
 

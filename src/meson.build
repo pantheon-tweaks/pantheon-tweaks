@@ -44,7 +44,8 @@ dependencies = [
   # Version limitation for Gtk.StringList.find()
   dependency('gtk4', version: '>= 4.18'),
   dependency('pango'),
-  dependency('libadwaita-1'),
+  # Version limitation for Adw.ViewSwitcherSidebar
+  dependency('libadwaita-1', version: '>= 1.9'),
 ]
 
 executable(
