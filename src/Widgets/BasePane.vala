@@ -4,7 +4,7 @@
  *                         Pantheon Tweaks Developers, 2020-2026
  */
 
-public abstract class PantheonTweaks.BasePane : Granite.Box {
+public abstract class PantheonTweaks.BasePane : Adw.Bin {
     public signal void show_toast (string message);
 
     public abstract bool load ();
@@ -14,12 +14,10 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
     public Icon icon { get; construct set; }
     public string description { get; construct set; }
 
+    public bool is_load_success { get; protected set; }
     protected Granite.Box content_area;
 
     protected BasePane () {
-        // The build fails with "error: unable to chain up to base constructor requiring arguments" without this
-        Object (
-        );
     }
 
     construct {
@@ -57,14 +55,23 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
             vexpand = true
         };
 
+        var content_scrolled = new Gtk.ScrolledWindow () {
+            child = content_clamp
+        };
+
         bind_property ("icon", header_icon, "gicon", BindingFlags.DEFAULT);
 
         bind_property ("title", title_label, "label", BindingFlags.DEFAULT);
         bind_property ("description", title_label, "secondary_text", BindingFlags.DEFAULT);
 
-        orientation = Gtk.Orientation.VERTICAL;
+        bind_property ("is_load_success", content_area, "sensitive", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
 
-        append (header_clamp);
-        append (content_clamp);
+        var toolbar_view = new Adw.ToolbarView () {
+            content = content_scrolled,
+            top_bar_style = Adw.ToolbarStyle.RAISED
+        };
+        toolbar_view.add_top_bar (header_clamp);
+
+        child = toolbar_view;
     }
 }

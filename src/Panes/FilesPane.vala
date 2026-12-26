@@ -79,6 +79,7 @@ public class PantheonTweaks.Panes.FilesPane : BasePane {
             (SettingsBindSetMappingShared) SettingsUtil.Binding.from_dropdownid_selected,
             date_format_list, null);
 
+        is_load_success = true;
         return true;
     }
 

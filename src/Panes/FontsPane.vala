@@ -142,6 +142,7 @@ public class PantheonTweaks.Panes.FontsPane : BasePane {
             (SettingsBindSetMappingShared) SettingsUtil.Binding.from_fontbutton_fontdesc,
             null, null);
 
+        is_load_success = true;
         return true;
     }
 

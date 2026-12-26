@@ -68,9 +68,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
         desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
 
-        view_stack = new Adw.ViewStack () {
-            sensitive = false
-        };
+        view_stack = new Adw.ViewStack ();
 
         content_overlay = new Adw.ToastOverlay () {
             child = view_stack
@@ -144,6 +142,14 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
         reset_button.clicked.connect (on_click_reset);
 
+        view_stack.bind_property ("visible_child", reset_button, "sensitive", BindingFlags.DEFAULT,
+            (_, _visible_child, ref _sensitive) => {
+                _sensitive.set_boolean (((BasePane) _visible_child.get_object ()).is_load_success);
+                return true;
+            },
+            (BindingTransformFunc) null
+        );
+
         /*************************************************/
         /* Split View                                    */
         /*************************************************/
@@ -174,10 +180,6 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
                 return;
             }
         }
-
-        // Make the main content sensitive only when all panes loads successfully
-        view_stack.sensitive = true;
-        reset_button.sensitive = true;
     }
 
     private void on_click_reset () {
