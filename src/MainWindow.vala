@@ -48,7 +48,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
         };
 
         panes.foreach ((pane) => {
-            var page = view_stack.add_titled_with_icon (
+            var view_stack_page = view_stack.add_titled_with_icon (
                 pane,
                 pane.name,
                 pane.title,
@@ -56,8 +56,8 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             );
 
             if (pane.section_title != null) {
-                page.starts_section = true;
-                page.section_title = pane.section_title;
+                view_stack_page.starts_section = true;
+                view_stack_page.section_title = pane.section_title;
             }
         });
 
