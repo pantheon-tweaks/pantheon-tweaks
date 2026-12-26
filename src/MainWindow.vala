@@ -5,7 +5,6 @@
  */
 
 public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
-    private unowned string desktop_environment;
     private Adw.Banner unsupported_banner;
 
     private struct PaneInfo {
@@ -28,14 +27,12 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             name          = "fonts",
             title         = N_("Fonts"),
             icon_name     = "preferences-desktop-font",
-            section_title = null,
         },
         PaneInfo () {
             child         = new Panes.MiscPane (),
             name          = "misc",
             title         = N_("Miscellaneous"),
             icon_name     = "application-x-addon",
-            section_title = null,
         },
         PaneInfo () {
             child         = new Panes.FilesPane (),
@@ -49,7 +46,6 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             name          = "terminal",
             title         = N_("Terminal"),
             icon_name     = "utilities-terminal",
-            section_title = null,
         },
     };
 
@@ -61,8 +57,6 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
     construct {
         title = _("Pantheon Tweaks");
-
-        desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
 
         var view_stack = new Adw.ViewStack ();
 
@@ -107,6 +101,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             show_title = false
         };
 
+        unowned string desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
         unsupported_banner = new Adw.Banner (
             _("This application does not support your desktop environment “%s”").printf (desktop_environment)
         );
@@ -137,7 +132,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
     }
 
     public void load () {
-        if (desktop_environment != "Pantheon") {
+        if (!Util.is_on_pantheon ()) {
             unsupported_banner.revealed = true;
 
             // Prevent Tweaks from breaking preferences on other DEs

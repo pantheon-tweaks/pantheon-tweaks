@@ -24,8 +24,7 @@ public class PantheonTweaks.Tweaks : Adw.Application {
     }
 
     protected override void startup () {
-        unowned string desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
-        if (desktop_environment == "Pantheon") {
+        if (Util.is_on_pantheon ()) {
             // Apply elementary stylesheet instead of default Adwaita stylesheet
             Granite.init ();
         }

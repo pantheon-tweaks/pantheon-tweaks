@@ -8,10 +8,10 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
     public abstract bool load ();
     protected abstract void do_reset ();
 
-    public string title { get; construct set; }
     public Icon icon { get; construct set; }
+    public string title { get; construct set; }
     public string description { get; construct set; }
-    public bool is_load_success { get; set; }
+    public bool is_load_success { get; protected set; }
 
     protected Granite.Box content_area;
 
@@ -79,7 +79,6 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
         reset.clicked.connect (on_click_reset);
 
         bind_property ("icon", header_icon, "gicon", BindingFlags.DEFAULT);
-
         bind_property ("title", title_label, "label", BindingFlags.DEFAULT);
         bind_property ("description", title_label, "secondary_text", BindingFlags.DEFAULT);
 

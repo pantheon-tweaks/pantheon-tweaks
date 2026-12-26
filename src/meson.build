@@ -16,6 +16,7 @@ config_file = configure_file(
 source_files = files(
   'MainWindow.vala',
   'Tweaks.vala',
+  'Util.vala',
   'Model/StringIdObject.vala',
   'Panes/AppearancePane.vala',
   'Panes/FilesPane.vala',
