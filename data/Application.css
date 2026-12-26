@@ -1,6 +1,9 @@
 .header-area {
     padding: 0 1rem 1rem 1rem;
 }
+.header-area .title-2 {
+    margin-top: 0;
+}
 .header-area image.large-icons {
     -gtk-icon-size: 4rem;
 }

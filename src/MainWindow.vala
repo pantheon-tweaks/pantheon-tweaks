@@ -70,7 +70,8 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
         /* Sidebar                                       */
         /*************************************************/
         var sidebar_header = new Adw.HeaderBar () {
-            show_start_title_buttons = true
+            show_start_title_buttons = true,
+            show_title = false
         };
 
         var sidebar_content = new Adw.ViewSwitcherSidebar () {
