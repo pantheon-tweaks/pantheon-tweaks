@@ -111,7 +111,7 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
         reset_confirm_dialog.present ();
     }
 
-    private void show_toast (string message) {
+    protected void show_toast (string message) {
         var toast = new Adw.Toast (_(message));
         content_overlay.add_toast (toast);
     }
