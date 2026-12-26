@@ -39,8 +39,8 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
 
         var header_clamp = new Adw.Clamp () {
             child = header_area,
-            maximum_size = 800,
-            tightening_threshold = 800
+            maximum_size = 600,
+            tightening_threshold = 600
         };
 
         content_area = new Granite.Box (Gtk.Orientation.VERTICAL) {
@@ -50,8 +50,8 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
 
         var content_clamp = new Adw.Clamp () {
             child = content_area,
-            maximum_size = 800,
-            tightening_threshold = 800,
+            maximum_size = 600,
+            tightening_threshold = 600,
             vexpand = true
         };
 
