@@ -50,6 +50,7 @@ executable(
   meson.project_name(),
   source_files,
   config_file,
+  asresources,
   dependencies: dependencies,
   install: true,
 )

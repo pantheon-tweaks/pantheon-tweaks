@@ -36,6 +36,7 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
         var header_area = new Granite.Box (Gtk.Orientation.HORIZONTAL, Granite.Box.Spacing.HALF);
         header_area.append (header_icon);
         header_area.append (title_label);
+        header_area.add_css_class ("header-area");
 
         var header_clamp = new Adw.Clamp () {
             child = header_area,

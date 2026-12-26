@@ -38,6 +38,13 @@ install_data(
   install_dir: get_option('datadir') / 'glib-2.0' / 'schemas',
 )
 
+asresources = gnome.compile_resources(
+  'as-resources',
+  meson.project_name() + '.gresource.xml',
+  source_dir: 'data',
+  c_name: 'as',
+)
+
 ascli_exe = find_program('appstreamcli', required: false)
 if ascli_exe.found()
   test('validate metainfo file',
