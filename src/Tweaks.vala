@@ -4,7 +4,7 @@
  *                         Pantheon Tweaks Developers, 2020-2026
  */
 
-public class PantheonTweaks.Tweaks : Gtk.Application {
+public class PantheonTweaks.Tweaks : Adw.Application {
     private static Settings settings;
 
     private MainWindow window;
@@ -24,9 +24,12 @@ public class PantheonTweaks.Tweaks : Gtk.Application {
     }
 
     protected override void startup () {
-        base.startup ();
+        if (Util.is_on_pantheon ()) {
+            // Apply elementary stylesheet instead of default Adwaita stylesheet
+            Granite.init ();
+        }
 
-        Granite.init ();
+        base.startup ();
     }
 
     protected override void activate () {

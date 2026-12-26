@@ -31,7 +31,7 @@ public class PantheonTweaks.Panes.TerminalPane : BasePane {
         Object (
             name: "terminal",
             title: _("Terminal"),
-            icon: new ThemedIcon ("utilities-terminal")
+            icon_name: "utilities-terminal"
         );
     }
 

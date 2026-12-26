@@ -19,8 +19,8 @@ public class PantheonTweaks.Panes.FilesPane : BasePane {
         Object (
             name: "files",
             title: _("Files"),
-            icon: new ThemedIcon ("system-file-manager"),
-            header: _("Applications")
+            icon_name: "system-file-manager",
+            section_title: _("Applications")
         );
     }
 

@@ -44,9 +44,9 @@ public class PantheonTweaks.Panes.AppearancePane : BasePane {
         Object (
             name: "appearance",
             title: _("Appearance"),
-            icon: new ThemedIcon ("preferences-desktop"),
+            icon_name: "preferences-desktop",
             description: _("Change the theme and button layout of windows. Changing theme may cause visibility issue."),
-            header: _("General")
+            section_title: _("General")
         );
     }
 

@@ -20,6 +20,19 @@
     <name>Pantheon Tweaks Developers</name>
   </developer>
 
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <requires>
+    <!-- taken from width_request of MainWindow -->
+    <display_length side="shortest" compare="ge">360</display_length>
+    <!-- taken from height_request of MainWindow -->
+    <display_length side="longest" compare="ge">480</display_length>
+  </requires>
+
   <url type="homepage">https://github.com/pantheon-tweaks/pantheon-tweaks</url>
   <url type="bugtracker">https://github.com/pantheon-tweaks/pantheon-tweaks/issues</url>
   <url type="help">https://github.com/pantheon-tweaks/pantheon-tweaks/discussions</url>

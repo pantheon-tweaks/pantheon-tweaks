@@ -25,7 +25,7 @@ public class PantheonTweaks.Panes.FontsPane : BasePane {
         Object (
             name: "fonts",
             title: _("Fonts"),
-            icon: new ThemedIcon ("preferences-desktop-font"),
+            icon_name: "preferences-desktop-font",
             description: _("Change the fonts used in your system and documents by default.")
         );
     }

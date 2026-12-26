@@ -36,7 +36,7 @@ public class PantheonTweaks.Panes.KeyboardPane : BasePane {
         Object (
             name: "keyboard",
             title: _("Keyboard"),
-            icon: new ThemedIcon ("input-keyboard"),
+            icon_name: "input-keyboard",
             description: _("Configure keybindings.")
         );
     }

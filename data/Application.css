@@ -1,0 +1,28 @@
+.header-area {
+    padding: 0 1rem 1rem 1rem;
+}
+.header-area .title-2 {
+    margin-top: 0;
+}
+.header-area image.large-icons {
+    -gtk-icon-size: 4rem;
+}
+
+.content-area {
+    padding: 1rem;
+}
+
+.navigation-sidebar .heading {
+    font-weight: bold;
+    margin: 0.75rem 1.2rem;
+}
+.navigation-sidebar row {
+    padding: 0.5rem 1.2rem;
+}
+.navigation-sidebar row image {
+    -gtk-icon-size: 2.75rem;
+}
+.navigation-sidebar row .title {
+    font-size: 1.25rem;
+    padding-left: 1rem;
+}

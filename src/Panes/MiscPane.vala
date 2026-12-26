@@ -33,7 +33,7 @@ public class PantheonTweaks.Panes.MiscPane : BasePane {
         Object (
             name: "misc",
             title: _("Miscellaneous"),
-            icon: new ThemedIcon ("application-x-addon"),
+            icon_name: "application-x-addon",
             description: _("Configure some other hidden settings.")
         );
     }
