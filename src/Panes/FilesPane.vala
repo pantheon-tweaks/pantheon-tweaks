@@ -83,7 +83,7 @@ public class PantheonTweaks.Panes.FilesPane : BasePane {
         return true;
     }
 
-    public override void do_reset () {
+    protected override void do_reset () {
         string[] keys = {SCHEMA_KEY_RESTORE_TABS, SCHEMA_KEY_DATE_FORMAT};
 
         foreach (unowned var key in keys) {

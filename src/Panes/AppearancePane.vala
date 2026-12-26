@@ -356,7 +356,7 @@ public class PantheonTweaks.Panes.AppearancePane : BasePane {
         return true;
     }
 
-    public override void do_reset () {
+    protected override void do_reset () {
         string[] keys = {SCHEMA_KEY_GTK_THEME, SCHEMA_KEY_ICON_THEME, SCHEMA_KEY_CURSOR_THEME};
 
         foreach (unowned var key in keys) {

@@ -8,7 +8,7 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
     public signal void show_toast (string message);
 
     public abstract bool load ();
-    public abstract void do_reset ();
+    protected abstract void do_reset ();
 
     public string title { get; construct set; }
     public Icon icon { get; construct set; }
@@ -59,19 +59,51 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
             child = content_clamp
         };
 
+        var reset = new Gtk.Button.with_label (_("Reset to Default"));
+
+        var bottom_bar = new Gtk.ActionBar ();
+        bottom_bar.pack_end (reset);
+
+        var toolbar_view = new Adw.ToolbarView () {
+            content = content_scrolled
+        };
+        toolbar_view.add_top_bar (header_clamp);
+        toolbar_view.add_bottom_bar (bottom_bar);
+
+        child = toolbar_view;
+
+        reset.clicked.connect (on_click_reset);
+
         bind_property ("icon", header_icon, "gicon", BindingFlags.DEFAULT);
 
         bind_property ("title", title_label, "label", BindingFlags.DEFAULT);
         bind_property ("description", title_label, "secondary_text", BindingFlags.DEFAULT);
 
         bind_property ("is_load_success", content_area, "sensitive", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
+        bind_property ("is_load_success", reset, "sensitive", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
+    }
 
-        var toolbar_view = new Adw.ToolbarView () {
-            content = content_scrolled,
-            top_bar_style = Adw.ToolbarStyle.RAISED
+    private void on_click_reset () {
+        var reset_confirm_dialog = new Granite.MessageDialog.with_image_from_icon_name (
+            _("Reset to Default?"),
+            _("All settings in this pane will be restored to the factory defaults. This action can't be undone."),
+            "dialog-warning", Gtk.ButtonsType.CANCEL
+        ) {
+            modal = true,
+            transient_for = (Gtk.Window) get_root ()
         };
-        toolbar_view.add_top_bar (header_clamp);
+        var reset_button = reset_confirm_dialog.add_button (_("Reset"), Gtk.ResponseType.ACCEPT);
+        reset_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
+        reset_confirm_dialog.response.connect ((response_id) => {
+            if (response_id != Gtk.ResponseType.ACCEPT) {
+                reset_confirm_dialog.destroy ();
+                return;
+            }
 
-        child = toolbar_view;
+            do_reset ();
+            reset_confirm_dialog.destroy ();
+            show_toast (N_("Reset settings successfully"));
+        });
+        reset_confirm_dialog.present ();
     }
 }

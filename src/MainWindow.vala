@@ -6,11 +6,7 @@
 
 public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
     private unowned string desktop_environment;
-    private Adw.ViewStack view_stack;
-    private Adw.ToastOverlay content_overlay;
     private Adw.Banner unsupported_banner;
-    private Gtk.Button reset_button;
-    private Adw.ToolbarView content_view;
 
     private struct PaneInfo {
         public BasePane child;
@@ -68,9 +64,9 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
         desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
 
-        view_stack = new Adw.ViewStack ();
+        var view_stack = new Adw.ViewStack ();
 
-        content_overlay = new Adw.ToastOverlay () {
+        var content_overlay = new Adw.ToastOverlay () {
             child = view_stack
         };
 
@@ -97,6 +93,11 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
                 page.starts_section = true;
                 page.section_title = _(pane.section_title);
             }
+
+            pane.child.show_toast.connect ((message) => {
+                var toast = new Adw.Toast (_(message));
+                content_overlay.add_toast (toast);
+            });
         }
 
         var sidebar_view = new Adw.ToolbarView () {
@@ -125,29 +126,12 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             center_widget = content_overlay
         };
 
-        reset_button = new Gtk.Button.with_label (_("Reset to Default"));
-
-        var bottom_bar = new Gtk.ActionBar ();
-        bottom_bar.pack_end (reset_button);
-
-        content_view = new Adw.ToolbarView () {
+        var content_view = new Adw.ToolbarView () {
             content = content_box
         };
         content_view.add_top_bar (content_header);
-        content_view.add_bottom_bar (bottom_bar);
 
         var main_content = new Adw.NavigationPage (content_view, title);
-
-        reset_button.clicked.connect (on_click_reset);
-
-        view_stack.bind_property ("visible_child", reset_button, "sensitive",
-            BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE,
-            (_, _visible_child, ref _sensitive) => {
-                _sensitive.set_boolean (((BasePane) _visible_child.get_object ()).is_load_success);
-                return true;
-            },
-            (BindingTransformFunc) null
-        );
 
         /*************************************************/
         /* Split View                                    */
@@ -179,37 +163,5 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
                 return;
             }
         }
-    }
-
-    private void on_click_reset () {
-        var reset_confirm_dialog = new Granite.MessageDialog.with_image_from_icon_name (
-            _("Reset to Default?"),
-            _("All settings in this pane will be restored to the factory defaults. This action can't be undone."),
-            "dialog-warning", Gtk.ButtonsType.CANCEL
-        ) {
-            modal = true,
-            transient_for = this
-        };
-
-        var accept_button = reset_confirm_dialog.add_button (_("Reset"), Gtk.ResponseType.ACCEPT);
-        accept_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
-
-        reset_confirm_dialog.response.connect ((response_id) => {
-            if (response_id != Gtk.ResponseType.ACCEPT) {
-                reset_confirm_dialog.destroy ();
-                return;
-            }
-
-            ((BasePane) view_stack.visible_child).do_reset ();
-            reset_confirm_dialog.destroy ();
-            show_toast (N_("Reset settings successfully"));
-        });
-
-        reset_confirm_dialog.present ();
-    }
-
-    private void show_toast (string message) {
-        var toast = new Adw.Toast (_(message));
-        content_overlay.add_toast (toast);
     }
 }
