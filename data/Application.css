@@ -1,3 +1,10 @@
+.header-area {
+    padding: 1rem;
+}
 .header-area image.large-icons {
     -gtk-icon-size: 4rem;
+}
+
+.content-area {
+    padding: 1rem;
 }

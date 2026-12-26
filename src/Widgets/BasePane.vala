@@ -48,6 +48,7 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
             vexpand = true,
             hexpand = true
         };
+        content_area.add_css_class ("content-area");
 
         var content_clamp = new Adw.Clamp () {
             child = content_area,
