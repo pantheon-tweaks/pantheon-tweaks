@@ -166,7 +166,6 @@ public class PantheonTweaks.Panes.MiscPane : BasePane {
                 }
         );
 
-        is_load_success = true;
         return true;
     }
 

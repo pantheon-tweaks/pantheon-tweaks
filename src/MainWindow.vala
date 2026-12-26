@@ -9,6 +9,8 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
     private Adw.ViewStack view_stack;
     private Adw.ToastOverlay content_overlay;
     private Adw.Banner unsupported_banner;
+    private Gtk.Button reset_button;
+    private Adw.ToolbarView content_view;
 
     private struct PaneInfo {
         public BasePane child;
@@ -66,7 +68,9 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
         desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
 
-        view_stack = new Adw.ViewStack ();
+        view_stack = new Adw.ViewStack () {
+            sensitive = false
+        };
 
         content_overlay = new Adw.ToastOverlay () {
             child = view_stack
@@ -123,12 +127,14 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             center_widget = content_overlay
         };
 
-        var reset_button = new Gtk.Button.with_label (_("Reset to Default"));
+        reset_button = new Gtk.Button.with_label (_("Reset to Default")) {
+            sensitive = false
+        };
 
         var bottom_bar = new Gtk.ActionBar ();
         bottom_bar.pack_end (reset_button);
 
-        var content_view = new Adw.ToolbarView () {
+        content_view = new Adw.ToolbarView () {
             content = content_box
         };
         content_view.add_top_bar (content_header);
@@ -152,6 +158,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
     public void load () {
         if (desktop_environment != "Pantheon") {
             unsupported_banner.revealed = true;
+
             // Prevent Tweaks from breaking preferences on other DEs
             return;
         }
@@ -163,8 +170,14 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
                     _("Failed to Load %s Preference").printf (_(pane.title)),
                     _("Make sure your Pantheon desktop installation is up to date and not incomplete.")
                 );
+
+                return;
             }
         }
+
+        // Make the main content sensitive only when all panes loads successfully
+        view_stack.sensitive = true;
+        reset_button.sensitive = true;
     }
 
     private void on_click_reset () {

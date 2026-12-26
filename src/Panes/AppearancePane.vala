@@ -352,7 +352,6 @@ public class PantheonTweaks.Panes.AppearancePane : BasePane {
         controls_dropdown.notify["selected"].connect (controls_dropdown_to_settings);
         gnome_menu_switch.notify["active"].connect (controls_dropdown_to_settings);
 
-        is_load_success = true;
         return true;
     }
 
