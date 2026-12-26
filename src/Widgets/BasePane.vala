@@ -17,20 +17,23 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
     protected Granite.Box content_area;
 
     protected BasePane () {
+        // The build fails with "error: unable to chain up to base constructor requiring arguments" without this
         Object (
         );
     }
 
     construct {
-        var header_icon = new Gtk.Image.from_gicon (icon);
+        var header_icon = new Gtk.Image.from_gicon (icon) {
+            icon_size = Gtk.IconSize.LARGE
+        };
 
         var title_label = new Granite.HeaderLabel (title) {
-            secondary_text = description,
+            size = Granite.HeaderLabel.Size.H2,
+            valign = Gtk.Align.CENTER,
+            secondary_text = description
         };
 
-        var header_area = new Granite.Box (Gtk.Orientation.HORIZONTAL) {
-            hexpand = true
-        };
+        var header_area = new Granite.Box (Gtk.Orientation.HORIZONTAL, Granite.Box.Spacing.HALF);
         header_area.append (header_icon);
         header_area.append (title_label);
 
@@ -40,6 +43,11 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
         };
 
         orientation = Gtk.Orientation.VERTICAL;
+
+        bind_property ("icon", header_icon, "gicon", BindingFlags.DEFAULT);
+
+        bind_property ("title", title_label, "label", BindingFlags.DEFAULT);
+        bind_property ("description", title_label, "secondary_text", BindingFlags.DEFAULT);
 
         append (header_area);
         append (content_area);
