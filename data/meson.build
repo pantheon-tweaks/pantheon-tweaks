@@ -48,5 +48,3 @@ if ascli_exe.found()
                metainfo_file]
   )
 endif
-
-subdir('styles')

@@ -29,7 +29,6 @@ source_files = files(
   'Util/SettingsUtil.vala',
   'Util/StringIdListUtil.vala',
   'Widgets/BasePane.vala',
-  'Widgets/Categories.vala',
   'Widgets/Dialog.vala',
   'Widgets/DropDownId.vala',
   'Widgets/DropDownRow.vala',
@@ -44,15 +43,13 @@ dependencies = [
   # Version limitation for Gtk.StringList.find()
   dependency('gtk4', version: '>= 4.18'),
   dependency('pango'),
-  # Version limitation for GTK4 ported version
-  dependency('switchboard-3', version: '>= 8.0.0'),
+  dependency('libadwaita-1'),
 ]
 
 executable(
   meson.project_name(),
   source_files,
   config_file,
-  stylesheet_resource,
   dependencies: dependencies,
   install: true,
 )

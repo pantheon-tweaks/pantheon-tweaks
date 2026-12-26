@@ -4,7 +4,7 @@
  *                         Pantheon Tweaks Developers, 2020-2026
  */
 
-public class PantheonTweaks.Tweaks : Gtk.Application {
+public class PantheonTweaks.Tweaks : Adw.Application {
     private static Settings settings;
 
     private MainWindow window;
@@ -26,7 +26,7 @@ public class PantheonTweaks.Tweaks : Gtk.Application {
     protected override void startup () {
         base.startup ();
 
-        Granite.init ();
+        //Granite.init ();
     }
 
     protected override void activate () {

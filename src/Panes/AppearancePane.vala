@@ -45,8 +45,7 @@ public class PantheonTweaks.Panes.AppearancePane : BasePane {
             name: "appearance",
             title: _("Appearance"),
             icon: new ThemedIcon ("preferences-desktop"),
-            description: _("Change the theme and button layout of windows. Changing theme may cause visibility issue."),
-            header: _("General")
+            description: _("Change the theme and button layout of windows. Changing theme may cause visibility issue.")
         );
     }
 
@@ -357,7 +356,7 @@ public class PantheonTweaks.Panes.AppearancePane : BasePane {
         return true;
     }
 
-    protected override void do_reset () {
+    public override void do_reset () {
         string[] keys = {SCHEMA_KEY_GTK_THEME, SCHEMA_KEY_ICON_THEME, SCHEMA_KEY_CURSOR_THEME};
 
         foreach (unowned var key in keys) {

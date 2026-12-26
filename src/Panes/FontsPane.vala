@@ -146,7 +146,7 @@ public class PantheonTweaks.Panes.FontsPane : BasePane {
         return true;
     }
 
-    protected override void do_reset () {
+    public override void do_reset () {
         string[] keys = {SCHEMA_KEY_DEFAULT_FONT, SCHEMA_KEY_DOCUMENT_FONT, SCHEMA_KEY_MONO_FONT};
 
         foreach (unowned var key in keys) {

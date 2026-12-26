@@ -19,8 +19,7 @@ public class PantheonTweaks.Panes.FilesPane : BasePane {
         Object (
             name: "files",
             title: _("Files"),
-            icon: new ThemedIcon ("system-file-manager"),
-            header: _("Applications")
+            icon: new ThemedIcon ("system-file-manager")
         );
     }
 
@@ -84,7 +83,7 @@ public class PantheonTweaks.Panes.FilesPane : BasePane {
         return true;
     }
 
-    protected override void do_reset () {
+    public override void do_reset () {
         string[] keys = {SCHEMA_KEY_RESTORE_TABS, SCHEMA_KEY_DATE_FORMAT};
 
         foreach (unowned var key in keys) {

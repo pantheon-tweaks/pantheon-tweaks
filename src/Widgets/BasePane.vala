@@ -4,59 +4,50 @@
  *                         Pantheon Tweaks Developers, 2020-2026
  */
 
-public abstract class PantheonTweaks.BasePane : Switchboard.SettingsPage {
+public abstract class PantheonTweaks.BasePane : Granite.Box {
     public signal void show_toast (string message);
 
     public abstract bool load ();
-    protected abstract void do_reset ();
+    public abstract void do_reset ();
+
+    public string title { get; construct set; }
+    public Icon icon { get; construct set; }
+    public string description { get; construct set; }
 
     protected bool is_load_success { get; protected set; }
     protected Granite.Box content_area;
 
     protected BasePane () {
+        Object (
+        );
     }
 
     construct {
-        show_end_title_buttons = true;
-
         is_load_success = false;
+
+        var header_icon = new Gtk.Image.from_gicon (icon);
+
+        var title_label = new Granite.HeaderLabel (title) {
+            secondary_text = description,
+        };
+
+        var header_area = new Granite.Box (Gtk.Orientation.HORIZONTAL) {
+            hexpand = true
+        };
+        header_area.append (header_icon);
+        header_area.append (title_label);
 
         content_area = new Granite.Box (Gtk.Orientation.VERTICAL) {
             vexpand = true,
             hexpand = true
         };
-        child = content_area;
 
-        var reset = add_button (_("Reset to Default"));
+        orientation = Gtk.Orientation.VERTICAL;
 
-        reset.clicked.connect (on_click_reset);
+        append (header_area);
+        append (content_area);
 
         // Can't bind to this's sensitive property because the end title buttons is also included
         bind_property ("is_load_success", content_area, "sensitive", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
-        bind_property ("is_load_success", reset, "sensitive", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
-    }
-
-    private void on_click_reset () {
-        var reset_confirm_dialog = new Granite.MessageDialog.with_image_from_icon_name (
-            _("Reset to Default?"),
-            _("All settings in this pane will be restored to the factory defaults. This action can't be undone."),
-            "dialog-warning", Gtk.ButtonsType.CANCEL
-        ) {
-            modal = true,
-            transient_for = (Gtk.Window) get_root ()
-        };
-        var reset_button = reset_confirm_dialog.add_button (_("Reset"), Gtk.ResponseType.ACCEPT);
-        reset_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
-        reset_confirm_dialog.response.connect ((response_id) => {
-            if (response_id != Gtk.ResponseType.ACCEPT) {
-                reset_confirm_dialog.destroy ();
-                return;
-            }
-
-            do_reset ();
-            reset_confirm_dialog.destroy ();
-            show_toast (N_("Reset settings successfully"));
-        });
-        reset_confirm_dialog.present ();
     }
 }

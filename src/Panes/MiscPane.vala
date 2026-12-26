@@ -170,7 +170,7 @@ public class PantheonTweaks.Panes.MiscPane : BasePane {
         return true;
     }
 
-    protected override void do_reset () {
+    public override void do_reset () {
         sound_settings.reset (SCHEMA_KEY_MAX_VOLUME);
 
         mutter_settings.reset (SCHEMA_KEY_CHECK_ALIVE_TIMEOUT);
