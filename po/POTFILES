@@ -7,6 +7,5 @@ src/Panes/FontsPane.vala
 src/Panes/MiscPane.vala
 src/Panes/TerminalPane.vala
 src/Widgets/BasePane.vala
-src/Widgets/Categories.vala
 src/Widgets/Dialog.vala
 src/Widgets/OpenButton.vala

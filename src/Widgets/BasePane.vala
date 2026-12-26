@@ -4,34 +4,85 @@
  *                         Pantheon Tweaks Developers, 2020-2026
  */
 
-public abstract class PantheonTweaks.BasePane : Switchboard.SettingsPage {
-    public signal void show_toast (string message);
-
+public abstract class PantheonTweaks.BasePane : Adw.Bin {
     public abstract bool load ();
     protected abstract void do_reset ();
 
-    protected bool is_load_success { get; protected set; }
+    public string icon_name { get; construct set; }
+    public string title { get; construct set; }
+    public string description { get; construct set; }
+    public string? section_title { get; construct set; default = null; }
+    public bool is_load_success { get; protected set; }
+
     protected Granite.Box content_area;
+
+    private Adw.ToastOverlay content_overlay;
 
     protected BasePane () {
     }
 
     construct {
-        show_end_title_buttons = true;
+        var header_icon = new Gtk.Image.from_icon_name (icon_name) {
+            icon_size = Gtk.IconSize.LARGE
+        };
 
-        is_load_success = false;
+        var title_label = new Granite.HeaderLabel (title) {
+            size = Granite.HeaderLabel.Size.H2,
+            valign = Gtk.Align.CENTER,
+            secondary_text = description
+        };
+
+        var header_area = new Granite.Box (Gtk.Orientation.HORIZONTAL, Granite.Box.Spacing.HALF);
+        header_area.append (header_icon);
+        header_area.append (title_label);
+        header_area.add_css_class ("header-area");
+
+        var header_clamp = new Adw.Clamp () {
+            child = header_area,
+            maximum_size = 600,
+            tightening_threshold = 600
+        };
 
         content_area = new Granite.Box (Gtk.Orientation.VERTICAL) {
             vexpand = true,
             hexpand = true
         };
-        child = content_area;
+        content_area.add_css_class ("content-area");
 
-        var reset = add_button (_("Reset to Default"));
+        var content_clamp = new Adw.Clamp () {
+            child = content_area,
+            maximum_size = 600,
+            tightening_threshold = 600,
+            vexpand = true
+        };
+
+        var content_scrolled = new Gtk.ScrolledWindow () {
+            child = content_clamp
+        };
+
+        content_overlay = new Adw.ToastOverlay () {
+            child = content_scrolled
+        };
+
+        var reset = new Gtk.Button.with_label (_("Reset to Default"));
+
+        var bottom_bar = new Gtk.ActionBar ();
+        bottom_bar.pack_end (reset);
+
+        var toolbar_view = new Adw.ToolbarView () {
+            content = content_overlay
+        };
+        toolbar_view.add_top_bar (header_clamp);
+        toolbar_view.add_bottom_bar (bottom_bar);
+
+        child = toolbar_view;
 
         reset.clicked.connect (on_click_reset);
 
-        // Can't bind to this's sensitive property because the end title buttons is also included
+        bind_property ("icon_name", header_icon, "icon_name", BindingFlags.DEFAULT);
+        bind_property ("title", title_label, "label", BindingFlags.DEFAULT);
+        bind_property ("description", title_label, "secondary_text", BindingFlags.DEFAULT);
+
         bind_property ("is_load_success", content_area, "sensitive", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
         bind_property ("is_load_success", reset, "sensitive", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
     }
@@ -58,5 +109,10 @@ public abstract class PantheonTweaks.BasePane : Switchboard.SettingsPage {
             show_toast (N_("Reset settings successfully"));
         });
         reset_confirm_dialog.present ();
+    }
+
+    private void show_toast (string message) {
+        var toast = new Adw.Toast (_(message));
+        content_overlay.add_toast (toast);
     }
 }

@@ -4,54 +4,128 @@
  *                         Pantheon Tweaks Developers, 2020-2026
  */
 
-public class PantheonTweaks.MainWindow : Gtk.ApplicationWindow {
-    private Gtk.HeaderBar headerbar;
-    private Categories categories;
+public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
+    private List<BasePane> panes;
 
-    public MainWindow (Gtk.Application app) {
+    private Adw.ViewStack view_stack;
+    private Adw.Banner unsupported_banner;
+
+    public MainWindow (Adw.Application app) {
         Object (
             application: app
         );
     }
 
-    construct {
-        title = _("Pantheon Tweaks");
-
-        headerbar = new Gtk.HeaderBar () {
-            show_title_buttons = true,
-            title_widget = new Gtk.Label (_("Pantheon Tweaks"))
-        };
-
-        set_titlebar (headerbar);
-    }
-
-    public void load () {
-        unowned string desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
-        if (desktop_environment == "Pantheon") {
-            load_on_pantheon ();
-        } else {
-            // Prevent Tweaks from launching and breaking preferences on other DEs
-            load_on_other (desktop_environment);
+    ~MainWindow () {
+        for (unowned List<BasePane> pane = panes; pane != null; pane = panes.first ()) {
+            view_stack.remove (pane.data);
+            panes.delete_link (pane);
         }
     }
 
-    private void load_on_other (string desktop_environment) {
-        var unsupported_view = new Granite.Placeholder (
-            _("Your Desktop Environment “%s” Is Not Supported").printf (desktop_environment)
-        ) {
-            description = _("Pantheon Tweaks is a customization tool for Pantheon."),
-            icon = new ThemedIcon ("dialog-warning")
+    construct {
+        title = _("Pantheon Tweaks");
+
+        panes = new List<BasePane> ();
+        panes.append (new Panes.AppearancePane ());
+        panes.append (new Panes.FontsPane ());
+        panes.append (new Panes.MiscPane ());
+        panes.append (new Panes.FilesPane ());
+        panes.append (new Panes.TerminalPane ());
+
+        view_stack = new Adw.ViewStack ();
+
+        /*************************************************/
+        /* Sidebar                                       */
+        /*************************************************/
+        var sidebar_header = new Adw.HeaderBar () {
+            show_start_title_buttons = true,
+            show_title = false
         };
-        child = unsupported_view;
+
+        var sidebar_content = new Adw.ViewSwitcherSidebar () {
+            stack = view_stack
+        };
+
+        panes.foreach ((pane) => {
+            var view_stack_page = view_stack.add_titled_with_icon (
+                pane,
+                pane.name,
+                pane.title,
+                pane.icon_name
+            );
+
+            if (pane.section_title != null) {
+                view_stack_page.starts_section = true;
+                view_stack_page.section_title = pane.section_title;
+            }
+        });
+
+        var sidebar_view = new Adw.ToolbarView () {
+            content = sidebar_content
+        };
+        sidebar_view.add_top_bar (sidebar_header);
+
+        var sidebar = new Adw.NavigationPage (sidebar_view, title);
+
+        /*************************************************/
+        /* Main Content                                  */
+        /*************************************************/
+        var content_header = new Adw.HeaderBar () {
+            show_end_title_buttons = true,
+            show_title = false
+        };
+
+        unowned string desktop_environment = Environment.get_variable ("XDG_CURRENT_DESKTOP");
+        unsupported_banner = new Adw.Banner (
+            /// TRANSLATORS: The “%s” contains a desktop environment name where the app running, e.g. GNOME
+            _("This application does not support changing preferences of %s").printf (desktop_environment)
+        );
+
+        var content_box = new Gtk.CenterBox () {
+            vexpand = true,
+            orientation = Gtk.Orientation.VERTICAL,
+            start_widget = unsupported_banner,
+            center_widget = view_stack
+        };
+
+        var content_view = new Adw.ToolbarView () {
+            content = content_box
+        };
+        content_view.add_top_bar (content_header);
+
+        var main_content = new Adw.NavigationPage (content_view, title);
+
+        /*************************************************/
+        /* Split View                                    */
+        /*************************************************/
+        var split_view = new Adw.NavigationSplitView () {
+            sidebar = sidebar,
+            content = main_content
+        };
+
+        content = split_view;
     }
 
-    private void load_on_pantheon () {
-        categories = new Categories ();
-        child = categories;
+    public void load () {
+        if (!Util.is_on_pantheon ()) {
+            unsupported_banner.revealed = true;
 
-        // Hide the headerbar in favor of SettingsPage and SettingsSidebar, otherwise duplicated headerbars are shown
-        headerbar.visible = false;
+            // Prevent Tweaks from breaking preferences on other DEs
+            return;
+        }
 
-        categories.load ();
+        panes.foreach ((pane) => {
+            bool ret = pane.load ();
+            if (!ret) {
+                Dialog.show_error_dialog (
+                    _("Failed to Load %s Preference").printf (pane.title),
+                    _("Make sure your Pantheon desktop installation is up to date and not incomplete.")
+                );
+
+                // continue to the next pane
+                return;
+            }
+        });
     }
 }
