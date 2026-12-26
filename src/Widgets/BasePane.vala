@@ -5,8 +5,6 @@
  */
 
 public abstract class PantheonTweaks.BasePane : Adw.Bin {
-    public signal void show_toast (string message);
-
     public abstract bool load ();
     protected abstract void do_reset ();
 
@@ -16,6 +14,8 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
     public bool is_load_success { get; set; }
 
     protected Granite.Box content_area;
+
+    private Adw.ToastOverlay content_overlay;
 
     protected BasePane () {
     }
@@ -59,13 +59,17 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
             child = content_clamp
         };
 
+        content_overlay = new Adw.ToastOverlay () {
+            child = content_scrolled
+        };
+
         var reset = new Gtk.Button.with_label (_("Reset to Default"));
 
         var bottom_bar = new Gtk.ActionBar ();
         bottom_bar.pack_end (reset);
 
         var toolbar_view = new Adw.ToolbarView () {
-            content = content_scrolled
+            content = content_overlay
         };
         toolbar_view.add_top_bar (header_clamp);
         toolbar_view.add_bottom_bar (bottom_bar);
@@ -105,5 +109,10 @@ public abstract class PantheonTweaks.BasePane : Adw.Bin {
             show_toast (N_("Reset settings successfully"));
         });
         reset_confirm_dialog.present ();
+    }
+
+    private void show_toast (string message) {
+        var toast = new Adw.Toast (_(message));
+        content_overlay.add_toast (toast);
     }
 }

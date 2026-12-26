@@ -66,10 +66,6 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
 
         var view_stack = new Adw.ViewStack ();
 
-        var content_overlay = new Adw.ToastOverlay () {
-            child = view_stack
-        };
-
         /*************************************************/
         /* Sidebar                                       */
         /*************************************************/
@@ -93,11 +89,6 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
                 page.starts_section = true;
                 page.section_title = _(pane.section_title);
             }
-
-            pane.child.show_toast.connect ((message) => {
-                var toast = new Adw.Toast (_(message));
-                content_overlay.add_toast (toast);
-            });
         }
 
         var sidebar_view = new Adw.ToolbarView () {
@@ -123,7 +114,7 @@ public class PantheonTweaks.MainWindow : Adw.ApplicationWindow {
             vexpand = true,
             orientation = Gtk.Orientation.VERTICAL,
             start_widget = unsupported_banner,
-            center_widget = content_overlay
+            center_widget = view_stack
         };
 
         var content_view = new Adw.ToolbarView () {
