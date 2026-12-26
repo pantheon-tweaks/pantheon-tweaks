@@ -37,19 +37,32 @@ public abstract class PantheonTweaks.BasePane : Granite.Box {
         header_area.append (header_icon);
         header_area.append (title_label);
 
+        var header_clamp = new Adw.Clamp () {
+            child = header_area,
+            maximum_size = 800,
+            tightening_threshold = 800
+        };
+
         content_area = new Granite.Box (Gtk.Orientation.VERTICAL) {
             vexpand = true,
             hexpand = true
         };
 
-        orientation = Gtk.Orientation.VERTICAL;
+        var content_clamp = new Adw.Clamp () {
+            child = content_area,
+            maximum_size = 800,
+            tightening_threshold = 800,
+            vexpand = true
+        };
 
         bind_property ("icon", header_icon, "gicon", BindingFlags.DEFAULT);
 
         bind_property ("title", title_label, "label", BindingFlags.DEFAULT);
         bind_property ("description", title_label, "secondary_text", BindingFlags.DEFAULT);
 
-        append (header_area);
-        append (content_area);
+        orientation = Gtk.Orientation.VERTICAL;
+
+        append (header_clamp);
+        append (content_clamp);
     }
 }
